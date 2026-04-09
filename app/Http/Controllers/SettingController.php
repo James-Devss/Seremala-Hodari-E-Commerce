@@ -10,7 +10,7 @@ class SettingController extends Controller
 {
     private function checkAdmin()
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') {
+        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') {
             abort(403, 'Unauthorized action.');
         }
     }

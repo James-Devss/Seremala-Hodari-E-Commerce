@@ -11,7 +11,7 @@ class ReportController extends Controller
 {
     public function index()
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+   
 
         // Calculate real-time business statistics
         $stats = [

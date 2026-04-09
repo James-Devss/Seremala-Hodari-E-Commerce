@@ -30,17 +30,12 @@
                 {{ $slot }}
             </main>
 
-            <footer class="bg-[#4a362c] text-white py-12 border-t border-[#3a2a22] mt-auto">
-                <div class="max-w-[1400px] mx-auto px-4 text-center">
-                    <h2 class="text-2xl font-bold tracking-wide mb-4">Seremala Hodari</h2>
-                    <p class="text-gray-300 text-sm mb-6">Master craftsmanship from Nairobi to your home.</p>
-                    <p class="text-gray-400 text-xs">&copy; 2026 Seremala Hodari Furnitures. All rights reserved.</p>
-                </div>
-            </footer>
+            @if(!request()->is('admin*') && !request()->is('admin-dashboard'))
+                @include('layouts.footer')
+            @endif
 
-            @if(!Auth::check() || Auth::user()->email !== 'admin@seremalahodari.com')
+            @if(!Auth::check() || Auth::user()->email !== 'seremalahodariadmin@gmail.com')
                 <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end group">
-                    
                     <div class="mb-2 px-4 py-2 bg-gray-900 text-white text-xs font-bold rounded-xl shadow-lg opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
                         Chat with Support
                     </div>
@@ -50,7 +45,6 @@
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
                             </svg>
-                            
                             <span class="absolute top-0 right-0 flex h-4 w-4">
                               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                               <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-[#566d46]"></span>
@@ -63,7 +57,6 @@
                             </svg>
                         </a>
                     @endauth
-                    
                 </div>
             @endif
             

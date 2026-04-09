@@ -12,7 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         
-        // NEW: Tell Laravel to let Safaricom's POST request through without blocking it
+        // Register our new Admin Middleware alias
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\AdminMiddleware::class,
+        ]);
+
+        // Tell Laravel to let Safaricom's POST request through without blocking it
         $middleware->validateCsrfTokens(except: [
             'mpesa/callback',
         ]);

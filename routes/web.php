@@ -45,7 +45,7 @@ Route::post('/mpesa/callback', [PaymentController::class, 'callback'])->name('mp
 // 3. DASHBOARD ROUTE (Smart Switch)
 // ==============================
 Route::get('/dashboard', function () {
-    // --- UPDATED ADMIN EMAIL ---
+    // Keep this check here to dynamically route the admin to the right view upon login
     if (Auth::user()->email === 'seremalahodariadmin@gmail.com') {
         $allOrders = \App\Models\Order::latest()->get();
         return view('admin.dashboard', compact('allOrders'));
@@ -92,7 +92,8 @@ Route::middleware('auth')->group(function () {
 // ==============================
 // 5. ADMIN MANAGEMENT ROUTES
 // ==============================
-Route::middleware(['auth', 'verified'])->group(function () {
+// --- NEW: Added 'admin' middleware alias here to protect the whole group! ---
+Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     
     Route::get('/admin/products/create', [ProductController::class, 'create'])->name('products.create');
     Route::post('/admin/products', [ProductController::class, 'store'])->name('products.store');
@@ -114,7 +115,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/admin/users/{id}', [UserController::class, 'show'])->name('admin.users.show'); 
     Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
-    Route::get('/admin/reports', [ReportController::class, 'index'])->name('admin.reports.index');
+    // --- UPDATED REPORT EXPORT ROUTES ---
+    Route::get('/admin/reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('admin.reports.index');
+    Route::get('/admin/reports/export/orders', [\App\Http\Controllers\Admin\ReportController::class, 'exportOrders'])->name('admin.reports.export.orders');
+    Route::get('/admin/reports/export/products', [\App\Http\Controllers\Admin\ReportController::class, 'exportProducts'])->name('admin.reports.export.products');
+    Route::get('/admin/reports/export/customers', [\App\Http\Controllers\Admin\ReportController::class, 'exportCustomers'])->name('admin.reports.export.customers');
 
     Route::get('/admin/settings/general', [SettingController::class, 'indexGeneral'])->name('admin.settings.general');
     Route::post('/admin/settings/general', [SettingController::class, 'updateGeneral'])->name('admin.settings.general.update');
@@ -127,10 +132,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Fallback Dashboard Route
     Route::get('/admin-dashboard', function () {
-        // --- UPDATED ADMIN EMAIL ---
-        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') {
-            abort(403, 'UNAUTHORIZED ACTION.');
-        }
+        // Since the middleware protects this route, we no longer need the hardcoded email check here!
         $allOrders = \App\Models\Order::latest()->get();
         return view('admin.dashboard', compact('allOrders'));
     });

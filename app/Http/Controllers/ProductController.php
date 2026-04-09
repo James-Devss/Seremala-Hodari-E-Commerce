@@ -139,7 +139,7 @@ class ProductController extends Controller
     public function adminIndex(Request $request)
     {
         // --- UPDATED ADMIN EMAIL ---
-        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') abort(403);
+  
         
         $query = Product::with('category')->latest();
 
@@ -158,7 +158,7 @@ class ProductController extends Controller
     public function edit($id)
     {
         // --- UPDATED ADMIN EMAIL ---
-        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') abort(403);
+
         $product = Product::findOrFail($id);
         $categories = Category::all();
         return view('admin.products.edit', compact('product', 'categories'));
@@ -167,7 +167,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         // --- UPDATED ADMIN EMAIL ---
-        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') abort(403);
+  
 
         $product = Product::findOrFail($id);
 
@@ -206,7 +206,7 @@ class ProductController extends Controller
     public function destroy($id)
     {
         // --- UPDATED ADMIN EMAIL ---
-        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') abort(403);
+
 
         $product = Product::findOrFail($id);
 

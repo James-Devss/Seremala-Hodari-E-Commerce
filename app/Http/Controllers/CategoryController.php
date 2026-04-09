@@ -11,7 +11,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
         
         $categories = Category::latest()->get();
         return view('admin.categories.index', compact('categories'));
@@ -19,7 +19,7 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+        
 
         $request->validate([
             'name' => 'required|string|max:255|unique:categories,name',
@@ -36,7 +36,7 @@ class CategoryController extends Controller
     // NEW: Show the Edit Form
     public function edit($id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+       
 
         $category = Category::findOrFail($id);
         return view('admin.categories.edit', compact('category'));
@@ -45,7 +45,7 @@ class CategoryController extends Controller
     // NEW: Save the updated Category
     public function update(Request $request, $id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+        
 
         $category = Category::findOrFail($id);
 
@@ -63,7 +63,7 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
 
         $category = Category::findOrFail($id);
         $category->delete();

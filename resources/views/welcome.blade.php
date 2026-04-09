@@ -208,14 +208,5 @@
             </div>
         </div>
     </div>
-
-    <footer class="bg-[#4a362c] text-white py-12 border-t border-[#3a2a22]">
-        <div class="max-w-[1400px] mx-auto px-4 text-center">
-            <h2 class="text-2xl font-bold tracking-wide mb-4">Seremala Hodari</h2>
-            <p class="text-gray-300 text-sm mb-6">Master craftsmanship from Nairobi to your home.</p>
-            <p class="text-gray-400 text-xs">&copy; 2026 Seremala Hodari Furnitures. All rights reserved.</p>
-        </div>
-    </footer>
-
 </body>
 </html>

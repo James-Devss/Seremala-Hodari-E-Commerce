@@ -161,14 +161,14 @@ class OrderController extends Controller
 
     public function adminIndex()
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
         $orders = Order::with('user')->latest()->paginate(20);
         return view('admin.orders.index', compact('orders'));
     }
 
     public function adminShow($id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
         $order = Order::with('user')->findOrFail($id);
         return view('admin.orders.show', compact('order'));
     }

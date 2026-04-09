@@ -119,7 +119,7 @@
                             <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/50">
                                 <h3 class="font-bold text-gray-900 text-sm">Notifications</h3>
                             </div>
-                            <div class="max-h-80 overflow-y-auto">
+                            <div class="max-h-80 overflow-y-auto text-gray-800">
                                 @if($totalNotifications === 0)
                                     <div class="p-6 text-center text-sm text-gray-500 font-medium">No new alerts right now.</div>
                                 @else
@@ -167,13 +167,42 @@
                         @endif
                     </a>
 
-                    <div class="flex items-center gap-3 border-l border-gray-700 pl-6 cursor-pointer">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center font-bold text-xs shadow-inner">
-                            {{ substr(Auth::user()->name, 0, 1) }}
+                    <div x-data="{ open: false }" class="relative border-l border-gray-700 pl-6">
+                        <button @click="open = !open" class="flex items-center gap-3 text-white hover:text-gray-300 transition-colors focus:outline-none">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center font-bold text-xs shadow-inner">
+                                {{ substr(Auth::user()->name ?? 'A', 0, 1) }}
+                            </div>
+                            <span class="font-semibold text-sm">{{ Auth::user()->name ?? 'Admin' }}</span>
+                            <svg class="w-4 h-4 text-gray-400 transition-transform duration-200" :class="{'rotate-180': open}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+
+                        <div x-show="open" 
+                             @click.away="open = false" 
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="transform opacity-0 scale-95 translate-y-2"
+                             x-transition:enter-end="transform opacity-100 scale-100 translate-y-0"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="transform opacity-100 scale-100 translate-y-0"
+                             x-transition:leave-end="transform opacity-0 scale-95 translate-y-2"
+                             class="absolute right-0 mt-4 w-48 bg-white rounded-xl shadow-xl py-2 z-50 border border-gray-100" 
+                             style="display: none;">
+                            
+                            <a href="{{ route('profile.edit') }}" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#4a362c] font-medium transition-colors">
+                                Profile Settings
+                            </a>
+                            
+                            <hr class="my-1 border-gray-100">
+
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 font-bold flex items-center gap-2 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                    Secure Logout
+                                </button>
+                            </form>
                         </div>
-                        <span class="font-semibold text-sm">Admin</span>
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
+
                 </div>
             </header>
 

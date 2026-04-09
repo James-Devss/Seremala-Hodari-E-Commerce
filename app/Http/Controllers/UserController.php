@@ -10,7 +10,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
         
         $users = User::latest()->paginate(20);
         return view('admin.users.index', compact('users'));
@@ -18,7 +18,7 @@ class UserController extends Controller
 
     public function show($id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') {
+        if (Auth::user()->email !== 'seremalahodariadmin@gmail.com') {
             abort(403, 'Unauthorized action.');
         }
 
@@ -38,7 +38,7 @@ class UserController extends Controller
 
     public function destroy($id)
     {
-        if (Auth::user()->email !== 'admin@seremalahodari.com') abort(403);
+
 
         $user = User::findOrFail($id);
 
