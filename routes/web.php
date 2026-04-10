@@ -145,26 +145,3 @@ require __DIR__.'/auth.php';
 // ==============================
 Route::get('auth/google', [GoogleAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
-
-// ==============================
-// TEMPORARY SETUP ROUTE (DELETE AFTER USE!)
-// ==============================
-Route::get('/run-setup', function () {
-    try {
-        // 1. Run the database migrations
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        $output = \Illuminate\Support\Facades\Artisan::output();
-
-        // 2. Link the storage folder for images
-        \Illuminate\Support\Facades\Artisan::call('storage:link');
-        $output .= "<br>Storage linked!";
-
-        // 3. Clear all caches just to be safe
-        \Illuminate\Support\Facades\Artisan::call('optimize:clear');
-        $output .= "<br>Cache cleared!";
-
-        return "<h1>Setup Complete!</h1><p>Output log:</p><pre>$output</pre>";
-    } catch (\Exception $e) {
-        return "<h1>Error:</h1><p>" . $e->getMessage() . "</p>";
-    }
-});
