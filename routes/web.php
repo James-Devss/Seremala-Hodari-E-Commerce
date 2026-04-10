@@ -145,3 +145,24 @@ require __DIR__.'/auth.php';
 // ==============================
 Route::get('auth/google', [GoogleAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
+
+Route::get('/run-setup', function () {
+    try {
+        // 1. Force the logs folder to exist so the permission error stops
+        if (!file_exists(storage_path('logs'))) {
+            mkdir(storage_path('logs'), 0777, true);
+        }
+
+        // 2. Run the database migrations
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        $output = \Illuminate\Support\Facades\Artisan::output();
+
+        // 3. Link the storage folder for images
+        \Illuminate\Support\Facades\Artisan::call('storage:link');
+        $output .= "<br>Storage linked!";
+
+        return "<h1>Setup Complete!</h1><p>Output log:</p><pre>$output</pre>";
+    } catch (\Exception $e) {
+        return "<h1>Database Error:</h1><p>" . $e->getMessage() . "</p>";
+    }
+});
