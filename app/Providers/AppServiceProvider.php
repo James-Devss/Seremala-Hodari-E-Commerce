@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL; // <-- 1. Added the URL tool here
 use App\Models\Order;
 use App\Models\Product;
 
@@ -23,14 +24,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Share Admin Notifications globally across all views
+        // 2. Force HTTPS links if we are NOT on our local computer (The Render Fix)
+        if (env('APP_ENV') !== 'local') {
+            URL::forceScheme('https');
+        }
+
+        // 3. YOUR EXISTING CODE: Share Admin Notifications globally across all views
         View::composer('*', function ($view) {
             if (Auth::check() && Auth::user()->email === 'admin@seremalahodari.com') {
                 
-                // 1. Count orders that need processing
+                // Count orders that need processing
                 $pendingOrders = Order::where('status', 'pending')->count();
                 
-                // 2. Count products that are running low on stock (5 or less)
+                // Count products that are running low on stock (5 or less)
                 $lowStock = Product::where('stock_quantity', '<=', 5)->count();
 
                 // Calculate the total number to show on the red badge
