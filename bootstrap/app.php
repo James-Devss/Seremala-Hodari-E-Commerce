@@ -12,12 +12,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         
-        // Register our new Admin Middleware alias
+        // 1. Trust Render's reverse proxies to fix insecure form submissions (HTTPS fix)
+        $middleware->trustProxies(at: '*');
+        
+        // 2. Register our new Admin Middleware alias
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
         ]);
 
-        // Tell Laravel to let Safaricom's POST request through without blocking it
+        // 3. Tell Laravel to let Safaricom's POST request through without blocking it
         $middleware->validateCsrfTokens(except: [
             'mpesa/callback',
         ]);
