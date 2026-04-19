@@ -85,7 +85,7 @@
                                                 @endif
                                                 <div class="flex-1">
                                                     <p class="text-sm font-bold text-[#4a362c] leading-tight truncate w-40">{{ $details['name'] ?? 'Furniture Item' }}</p>
-                                                    <p class="text-xs text-gray-500">Qty: {{ $details['quantity'] }} × Ksh {{ number_format($details['price']) }}</p>
+                                                    <p class="text-xs text-gray-500">Qty: {{ $details['quantity'] }} × {{ $systemCurrency ?? 'Ksh' }} {{ number_format($details['price']) }}</p>
                                                 </div>
                                             </div>
                                         @endforeach
@@ -93,7 +93,7 @@
                                     <div class="p-4 bg-gray-50 rounded-b-2xl border-t border-gray-100">
                                         <div class="flex justify-between items-center mb-3">
                                             <span class="text-sm text-gray-600 font-bold">Subtotal:</span>
-                                            <span class="text-lg font-black text-[#566d46]">Ksh {{ number_format($subtotal) }}</span>
+                                            <span class="text-lg font-black text-[#566d46]">{{ $systemCurrency ?? 'Ksh' }} {{ number_format($subtotal) }}</span>
                                         </div>
                                         <a href="{{ route('cart.index') }}" class="block w-full text-center bg-[#4a362c] text-white py-2.5 rounded-xl text-sm font-bold hover:bg-[#3a2a22] transition">View Cart & Checkout</a>
                                     </div>
@@ -113,11 +113,18 @@
         
         <div class="bg-white border-b border-gray-200">
             <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center space-x-8 text-sm font-bold text-[#4a362c] overflow-x-auto whitespace-nowrap hide-scrollbar">
-                <a href="{{ route('home') }}" class="hover:text-[#566d46] transition">Shop All</a>
-                <a href="{{ route('home', ['category' => 'Living Room']) }}" class="hover:text-[#566d46] transition">Living Room</a>
-                <a href="{{ route('home', ['category' => 'Bedroom']) }}" class="hover:text-[#566d46] transition">Bedroom</a>
-                <a href="{{ route('home', ['category' => 'Office Space']) }}" class="hover:text-[#566d46] transition">Office Furniture</a>
-                <a href="{{ route('home', ['category' => 'Dining']) }}" class="hover:text-[#566d46] transition">Dining</a>
+                <a href="{{ route('home') }}" class="hover:text-[#566d46] transition {{ !request('category') ? 'text-[#566d46] border-b-2 border-[#566d46] py-3' : '' }}">Shop All</a>
+                
+                @php
+                    $navCategories = \App\Models\Category::orderBy('name', 'asc')->get();
+                @endphp
+
+                @foreach($navCategories as $navCategory)
+                    <a href="{{ route('home', ['category' => $navCategory->name]) }}" 
+                       class="hover:text-[#566d46] transition {{ request('category') == $navCategory->name ? 'text-[#566d46] border-b-2 border-[#566d46] py-3' : '' }}">
+                        {{ $navCategory->name }}
+                    </a>
+                @endforeach
             </div>
         </div>
     </header>
@@ -286,10 +293,10 @@
                         
                         <div class="font-black text-xl text-[#4a362c] {{ !$product->inStock() ? 'text-gray-400' : '' }}">
                             @if(!empty($product->discount_price) && $product->discount_price < $product->price)
-                                <span class="text-sm text-gray-400 line-through mr-1 font-semibold">Ksh {{ number_format($product->price) }}</span>
-                                <span class="text-[#d97d43]">Ksh {{ number_format($product->discount_price) }}</span>
+                                <span class="text-sm text-gray-400 line-through mr-1 font-semibold">{{ $systemCurrency ?? 'Ksh' }} {{ number_format($product->price) }}</span>
+                                <span class="text-[#d97d43]">{{ $systemCurrency ?? 'Ksh' }} {{ number_format($product->discount_price) }}</span>
                             @else
-                                Ksh {{ number_format($product->price) }}
+                                {{ $systemCurrency ?? 'Ksh' }} {{ number_format($product->price) }}
                             @endif
                         </div>
                         

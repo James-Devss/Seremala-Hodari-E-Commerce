@@ -145,12 +145,3 @@ require __DIR__.'/auth.php';
 // ==============================
 Route::get('auth/google', [GoogleAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
-
-Route::get('/force-migrate', function () {
-    try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        return "<h1>Migration Success!</h1><pre>" . \Illuminate\Support\Facades\Artisan::output() . "</pre>";
-    } catch (\Exception $e) {
-        return "<h1>Error:</h1><p>" . $e->getMessage() . "</p>";
-    }
-});

@@ -101,9 +101,9 @@
                         <div class="flex space-x-6 border-b border-gray-100 px-6 pt-4 overflow-x-auto custom-scrollbar">
                             <button onclick="filterOrders('all', this)" class="tab-btn active-tab pb-4 text-sm font-bold text-[#4e633d] border-b-2 border-[#4e633d] whitespace-nowrap transition-colors">All</button>
                             <button onclick="filterOrders('pending', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">To Pay</button>
-                            <button onclick="filterOrders('completed', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">To Be Shipped</button>
+                            <button onclick="filterOrders('to be shipped', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">To Be Shipped</button>
                             <button onclick="filterOrders('shipped', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">Shipped</button>
-                            <button onclick="filterOrders('delivered', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">Completed</button>
+                            <button onclick="filterOrders('completed', this)" class="tab-btn pb-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-gray-800 whitespace-nowrap transition-colors">Completed</button>
                         </div>
 
                         <div class="overflow-x-auto">
@@ -126,11 +126,11 @@
                                             <td class="px-6 py-5">
                                                 @if(strtolower($order->status) === 'pending')
                                                     <span class="bg-yellow-50 text-yellow-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">To Pay</span>
-                                                @elseif(strtolower($order->status) === 'completed')
+                                                @elseif(strtolower($order->status) === 'to be shipped')
                                                     <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">To Be Shipped</span>
                                                 @elseif(strtolower($order->status) === 'shipped')
                                                     <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">Shipped</span>
-                                                @elseif(strtolower($order->status) === 'delivered')
+                                                @elseif(strtolower($order->status) === 'completed')
                                                     <span class="bg-green-50 text-green-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">Completed</span>
                                                 @elseif(strtolower($order->status) === 'cancelled' || strtolower($order->status) === 'failed')
                                                     <span class="bg-red-50 text-red-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">Cancelled</span>
@@ -144,7 +144,7 @@
                                                        class="inline-block bg-gray-900 hover:bg-black text-white font-semibold text-xs px-4 py-2 rounded-lg transition shadow-sm">
                                                         Pay Now
                                                     </a>
-                                                @elseif(strtolower($order->status) === 'delivered')
+                                                @elseif(strtolower($order->status) === 'completed')
                                                     @php
                                                         $totalItems = $order->orderItems->count();
                                                         $reviewedItemsCount = $order->reviews->where('user_id', Auth::id())->count();
@@ -303,7 +303,7 @@
             </div>
 
             @foreach($orders as $order)
-                @if(strtolower($order->status) === 'delivered')
+                @if(strtolower($order->status) === 'completed')
                     @php
                         $reviewedProductIds = $order->reviews->where('user_id', Auth::id())->pluck('product_id')->toArray();
                         $unreviewedItems = $order->orderItems->filter(function($item) use ($reviewedProductIds) {

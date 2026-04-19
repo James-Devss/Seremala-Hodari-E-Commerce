@@ -33,7 +33,24 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
+                        
+                        {{-- Variable to catch the master admin during the loop --}}
+                        @php $masterAdmin = null; @endphp
+
                         @foreach($users as $user)
+                            
+                            {{-- 1. Hide the old admin account completely --}}
+                            @if($user->email === 'admin@seremalahodari.com')
+                                @continue
+                            @endif
+
+                            {{-- 2. Catch the active Master Admin and skip rendering them for now --}}
+                            @if($user->email === 'seremalahodariadmin@gmail.com')
+                                @php $masterAdmin = $user; @endphp
+                                @continue
+                            @endif
+
+                            {{-- 3. Render all normal users --}}
                             <tr class="hover:bg-gray-50 transition">
                                 <td class="px-6 py-4 whitespace-nowrap flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center font-bold text-xs text-white shadow-inner">
@@ -44,18 +61,35 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $user->email }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $user->created_at->format('M d, Y') }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right flex items-center justify-end gap-3">
-                                    @if($user->email !== 'admin@seremalahodari.com')
-                                        <a href="{{ route('admin.users.show', $user->id) }}" class="text-blue-600 hover:text-blue-900 font-bold text-sm transition">View</a>
-                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this user?');" class="inline-block">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="text-red-500 hover:text-red-700 font-bold text-sm bg-red-50 px-3 py-1.5 rounded-lg transition">Remove</button>
-                                        </form>
-                                    @else
-                                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-100 px-2 py-1 rounded">Admin</span>
-                                    @endif
+                                    <a href="{{ route('admin.users.show', $user->id) }}" class="text-blue-600 hover:text-blue-900 font-bold text-sm transition">View</a>
+                                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this user?');" class="inline-block">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="text-red-500 hover:text-red-700 font-bold text-sm bg-red-50 px-3 py-1.5 rounded-lg transition">Remove</button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach
+
+                        {{-- 4. Render the Master Admin at the very bottom (if they are on the current page) --}}
+                        @if($masterAdmin)
+                            <tr class="bg-gray-50/80 hover:bg-gray-100 transition border-t border-gray-200">
+                                <td class="px-6 py-4 whitespace-nowrap flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-gray-700 to-gray-900 flex items-center justify-center font-bold text-xs text-white shadow-inner">
+                                        {{ substr($masterAdmin->name, 0, 1) }}
+                                    </div>
+                                    <div class="text-sm font-bold text-gray-900">{{ $masterAdmin->name }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $masterAdmin->email }}</td>
+                                
+                                {{-- Removed Date Joined --}}
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400 font-bold">&mdash;</td>
+                                
+                                <td class="px-6 py-4 whitespace-nowrap text-right flex items-center justify-end gap-3">
+                                    <span class="text-[10px] font-black text-gray-600 uppercase tracking-widest bg-gray-200 border border-gray-300 px-3 py-1.5 rounded-lg shadow-sm">Master Admin</span>
+                                </td>
+                            </tr>
+                        @endif
+
                     </tbody>
                 </table>
                 <div class="mt-4 p-4">{{ $users->links() }}</div>

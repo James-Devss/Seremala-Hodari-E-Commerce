@@ -94,7 +94,7 @@ class PayPalController extends Controller
             
             if ($payment) {
                 $payment->update(['status' => 'completed']);
-                $payment->order->update(['status' => 'completed']);
+                $payment->order->update(['status' => 'To be shipped']); // <--- FIXED HERE
             }
 
             return redirect()->route('dashboard')->with('success', 'Payment successful! Your furniture order is now Paid.');

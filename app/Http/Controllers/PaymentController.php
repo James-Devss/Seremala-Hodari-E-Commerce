@@ -115,7 +115,7 @@ class PaymentController extends Controller
                 'PartyB' => $shortcode,
                 'PhoneNumber' => $phone, 
                 
-                // Your live Ngrok Tunnel URL!
+                // UNCHANGED: Your live Ngrok Tunnel URL!
                 'CallBackURL' => 'https://felicia-ungrappling-molly.ngrok-free.dev/mpesa/callback', 
                 
                 'AccountReference' => 'Seremala Hodari',
@@ -191,7 +191,7 @@ class PaymentController extends Controller
             if ($payment) {
                 if ($resultCode == 0) {
                     $payment->update(['status' => 'completed']);
-                    $payment->order->update(['status' => 'completed']); 
+                    $payment->order->update(['status' => 'To be shipped']); // <--- FIXED HERE
                 } else {
                     $payment->update(['status' => 'failed']);
                     $payment->order->update(['status' => 'failed']);

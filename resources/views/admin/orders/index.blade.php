@@ -60,15 +60,21 @@
                                             @php
                                                 $status = strtolower($order->status);
                                                 $colorClass = 'bg-gray-100 text-gray-600';
+                                                
                                                 if($status === 'pending') $colorClass = 'bg-yellow-400 text-white';
-                                                if($status === 'processing') $colorClass = 'bg-blue-400 text-white';
+                                                
+                                                // Exactly checking for "to be shipped"
+                                                if($status === 'to be shipped') $colorClass = 'bg-blue-400 text-white';
+                                                
                                                 if($status === 'shipped' || $status === 'completed') $colorClass = 'bg-green-500 text-white';
                                                 if($status === 'cancelled' || $status === 'failed') $colorClass = 'bg-red-500 text-white';
                                             @endphp
 
                                             <select name="status" onchange="this.form.submit()" class="text-xs font-bold tracking-wider uppercase rounded-full px-3 py-1.5 cursor-pointer border-none outline-none appearance-none text-center shadow-sm {{ $colorClass }}">
                                                 <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
-                                                <option value="processing" {{ $status == 'processing' ? 'selected' : '' }}>Processing</option>
+                                                
+                                                <option value="To be shipped" {{ $status == 'to be shipped' ? 'selected' : '' }}>To be shipped</option>
+                                                
                                                 <option value="shipped" {{ $status == 'shipped' ? 'selected' : '' }}>Shipped</option>
                                                 <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>Completed</option>
                                                 <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>

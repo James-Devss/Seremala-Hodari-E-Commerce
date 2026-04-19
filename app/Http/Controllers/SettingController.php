@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache; // <-- 1. Added the Cache tool here
 
 class SettingController extends Controller
 {
@@ -58,6 +59,9 @@ class SettingController extends Controller
         ]);
 
         $this->updateSettings($data);
+
+        // 2. Clear the memorized currency so the website updates instantly!
+        Cache::forget('system_currency');
 
         return back()->with('success', 'General settings updated successfully!');
     }

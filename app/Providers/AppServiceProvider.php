@@ -5,41 +5,52 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\URL; // <-- 1. Added the URL tool here
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Cache; // <-- Added Cache tool
+use Illuminate\Support\Facades\Schema; // <-- Added Schema tool
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Setting; // <-- Added your Setting model
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // 2. Force HTTPS links if we are NOT on our local computer (The Render Fix)
+        // 1. Force HTTPS links on production
         if (env('APP_ENV') !== 'local') {
             URL::forceScheme('https');
         }
 
-        // 3. YOUR EXISTING CODE: Share Admin Notifications globally across all views
-        View::composer('*', function ($view) {
-            if (Auth::check() && Auth::user()->email === 'admin@seremalahodari.com') {
+        // 2. BROADCAST SYSTEM CURRENCY GLOBALLY
+        // We use a try/catch here so your site doesn't crash if you ever rebuild the database
+        try {
+            if (Schema::hasTable('settings')) {
+                // Memorize the currency for 24 hours to make the website lightning fast
+                $systemCurrency = Cache::remember('system_currency', 86400, function () {
+                    $setting = Setting::where('key', 'currency')->first();
+                    return $setting ? $setting->value : 'Ksh'; // Default to Ksh
+                });
                 
-                // Count orders that need processing
-                $pendingOrders = Order::where('status', 'pending')->count();
-                
-                // Count products that are running low on stock (5 or less)
-                $lowStock = Product::where('stock_quantity', '<=', 5)->count();
+                // Share it with every single view on the website
+                View::share('systemCurrency', $systemCurrency);
+            } else {
+                View::share('systemCurrency', 'Ksh');
+            }
+        } catch (\Exception $e) {
+            View::share('systemCurrency', 'Ksh');
+        }
 
-                // Calculate the total number to show on the red badge
+        // 3. Admin Notifications (Your existing code)
+        View::composer('*', function ($view) {
+            if (Auth::check() && Auth::user()->email === 'seremalahodariadmin@gmail.com') {
+                
+                $pendingOrders = Order::where('status', 'pending')->count();
+                $lowStock = Product::where('stock_quantity', '<=', 5)->count();
                 $totalNotifications = $pendingOrders + $lowStock;
 
                 $view->with('adminNotifications', [

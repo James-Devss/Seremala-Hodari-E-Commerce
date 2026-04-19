@@ -12,7 +12,7 @@
                 $status = strtolower($order->status);
                 $badgeClass = 'bg-gray-100 text-gray-800';
                 if($status === 'pending') $badgeClass = 'bg-yellow-100 text-yellow-800';
-                if($status === 'processing') $badgeClass = 'bg-blue-100 text-blue-800';
+                if($status === 'to be shipped') $badgeClass = 'bg-blue-100 text-blue-800';
                 if($status === 'shipped' || $status === 'completed') $badgeClass = 'bg-green-100 text-green-800';
                 if($status === 'cancelled' || $status === 'failed') $badgeClass = 'bg-red-100 text-red-800';
             @endphp
@@ -118,7 +118,7 @@
                                 <label class="block text-sm font-bold text-gray-700 mb-2">Current Status</label>
                                 <select name="status" class="w-full rounded-xl border-gray-300 focus:border-[#566d46] focus:ring focus:ring-[#566d46]/20 shadow-sm font-bold text-gray-800">
                                     <option value="pending" {{ strtolower($order->status) == 'pending' ? 'selected' : '' }}>🕒 Pending</option>
-                                    <option value="processing" {{ strtolower($order->status) == 'processing' ? 'selected' : '' }}>📦 Processing</option>
+                                    <option value="To be shipped" {{ strtolower($order->status) == 'to be shipped' ? 'selected' : '' }}>📦 To be shipped</option>
                                     <option value="shipped" {{ strtolower($order->status) == 'shipped' ? 'selected' : '' }}>🚚 Shipped</option>
                                     <option value="completed" {{ strtolower($order->status) == 'completed' ? 'selected' : '' }}>✅ Completed</option>
                                     <option value="cancelled" {{ strtolower($order->status) == 'cancelled' ? 'selected' : '' }}>❌ Cancelled</option>

@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-contain bg-no-repeat bg-center bg-gray-900" style="background-image: url('{{ asset('images/background.png') }}');">
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-cover bg-no-repeat bg-center bg-gray-900" style="background-image: url('{{ asset('images/background.png') }}');">
         
         <div class="absolute inset-0 bg-black/20 backdrop-blur-[2px]"></div>
 

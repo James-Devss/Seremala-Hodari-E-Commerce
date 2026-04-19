@@ -30,7 +30,7 @@
     <nav class="bg-white border-b border-gray-200 shadow-sm py-4">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
             <a href="{{ route('home') }}" class="flex items-center gap-2 text-gray-800 font-bold text-sm lg:text-base hover:text-blue-600 transition">
-                ← Back to Shop
+                &larr; Back to Shop
             </a>
             <a href="{{ route('home') }}" class="text-gray-400 text-xs lg:text-sm truncate ml-4">Home / Products / {{ $product->name }}</a>
         </div>
@@ -125,9 +125,9 @@
                         $eligibleOrder = null;
                         $alreadyReviewed = false;
 
-                        // FIXED: STRICTLY check for delivered status only!
+                        // STRICTLY check for completed status only!
                         $eligibleOrder = \App\Models\Order::where('user_id', Auth::id())
-                            ->whereIn('status', ['delivered', 'Delivered'])
+                            ->whereIn('status', ['completed', 'Completed'])
                             ->whereHas('orderItems', function($q) use ($product) {
                                 $q->where('product_id', $product->id);
                             })

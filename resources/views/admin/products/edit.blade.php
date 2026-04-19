@@ -50,7 +50,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-gray-50 p-4 rounded-xl border border-gray-100">
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-1">Regular Price (Ksh)</label>
-                            <input type="number" name="price" value="{{ old('price', $product->price) }}" required class="w-full rounded-xl border-gray-300 focus:border-[#566d46] focus:ring focus:ring-[#566d46]/20">
+                            <input type="number" name="price" value="{{ old('price', $product->price) }}" min="0" onkeypress="return event.charCode >= 48 && event.charCode <= 57" required class="w-full rounded-xl border-gray-300 focus:border-[#566d46] focus:ring focus:ring-[#566d46]/20">
                         </div>
 
                         <div>
@@ -58,12 +58,12 @@
                                 Discount Price
                                 <span class="text-xs text-gray-400 font-normal">(Optional)</span>
                             </label>
-                            <input type="number" name="discount_price" value="{{ old('discount_price', $product->discount_price) }}" class="w-full rounded-xl border-gray-300 focus:border-[#d97d43] focus:ring focus:ring-[#d97d43]/20 text-[#d97d43] font-bold" placeholder="Leave empty if none">
+                            <input type="number" name="discount_price" value="{{ old('discount_price', $product->discount_price) }}" min="0" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="w-full rounded-xl border-gray-300 focus:border-[#d97d43] focus:ring focus:ring-[#d97d43]/20 text-[#d97d43] font-bold" placeholder="Leave empty if none">
                         </div>
                         
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-1">Stock Quantity</label>
-                            <input type="number" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity) }}" min="0" required class="w-full rounded-xl border-gray-300 focus:border-[#566d46] focus:ring focus:ring-[#566d46]/20">
+                            <input type="number" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity) }}" min="0" required onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="w-full rounded-xl border-gray-300 focus:border-[#566d46] focus:ring focus:ring-[#566d46]/20">
                         </div>
                     </div>
 
